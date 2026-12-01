@@ -9,7 +9,7 @@ class Node:
 class Solution:
     def insertAtEnd(self, head, x):
         #code here 
-        node = Node(x)
+        node = Node(x) #type: ignore
         if head is None:
             return node
         

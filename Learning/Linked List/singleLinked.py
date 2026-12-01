@@ -46,18 +46,19 @@ class SLL:
         if index == 0:
             new_node.next = self.head
             self.head = new_node
-        i = 0
-        curr = self.head
-        while (i<index-1):
-            curr = curr.next #type:ignore
-            i += 1
-        print(i,curr.val)  # type: ignore
-        temp = curr.next  #type:ignore
-        curr.next = new_node
-        new_node.next = temp
         
+        else:
+            prev_node = None
+            curr = self.head
+            i = 0
+            while (i<index and curr is not None):
+                prev_node = curr
+                curr = curr.next
+                i += 1
+                
+            prev_node.next = new_node #type: ignore
+            new_node.next = curr 
             
-        
         
         
 sll = SLL()
@@ -65,7 +66,5 @@ sll.append(5)
 sll.append(8)
 sll.append(7)
 sll.append(10)
-sll.traveral()
-sll.insert(2,9)
-sll.insert(0,9)
+sll.insert(5,9)
 sll.traveral()
