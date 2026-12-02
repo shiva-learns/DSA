@@ -58,8 +58,46 @@ class SLL:
                 
             prev_node.next = new_node #type: ignore
             new_node.next = curr 
-            
         
+    # def delete(self,index):   
+    #     if index == 0:
+    #         self.head = self.head.next 
+    #     else:
+    #         curr = self.head
+    #         prev = None
+    #         i = 0
+    #         while (i<index and curr is not None):
+    #             prev = curr
+    #             curr = curr.next
+    #             i += 1
+    #         if curr is None:
+    #             print("Index is out Range")
+    #         else:
+    #             prev.next = curr.next
+        
+    def delete(self,val):
+        temp = self.head
+        
+        if temp.next is not None: #type: ignore
+            if temp.val == val: #type: ignore
+                self.head = temp.next #type: ignore
+                return 
+            else:
+                found = False
+                prev = None
+                while temp is not None:
+                    if temp.val == val:
+                        found = True
+                        break
+                    prev = temp
+                    temp = temp.next
+                
+                if found:
+                    prev.next = temp.next #type: ignore
+                    return 
+                else:
+                    print("Node not found")
+            
         
 sll = SLL()
 sll.append(5)
@@ -67,4 +105,6 @@ sll.append(8)
 sll.append(7)
 sll.append(10)
 sll.insert(5,9)
+sll.traveral()
+sll.delete(5)
 sll.traveral()
