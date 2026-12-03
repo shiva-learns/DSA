@@ -97,6 +97,68 @@ class SLL:
                     return 
                 else:
                     print("Node not found")
+    
+    def get(self,index):
+        curr = self.head 
+        i = 0
+        while (i<index and curr is not None):
+            curr = curr.next
+            i += 1
+        if curr is not None:
+            print(curr.val)
+        else:
+            print('-1')
+    
+    def addAtHead(self,val):
+        curr = self.head
+        node = Node(val)
+        if curr is None:
+            self.head = node
+        else:
+            node.next = curr
+            self.head = node
+    
+    def addAtTail(self, val: int) -> None:
+        curr = self.head
+        node = Node(val)
+        if curr is None:
+            self.head = node
+        else:
+            while curr.next is not None:
+                curr = curr.next
+            curr.next = node
+    
+    def addAtIndex(self, index: int, val: int) -> None:
+        node = Node(val)
+        curr = self.head
+        if index ==  0:
+            node.next = self.head
+            self.head = node
+            
+        else:
+            i = 0
+            prev = None
+            while (i<index and curr is not None):
+                prev = curr
+                curr = curr.next
+                i += 1
+            if (i==index):                
+                prev.next = node #type: ignore
+                node.next = curr
+    
+    def deleteAtIndex(self, index: int) -> None:
+        if index == 0:
+            self.head = self.head.next  #type: ignore
+        else:
+            curr = self.head
+            i = 0
+            prev = None
+            while (i<index and curr is not None):
+                prev = curr
+                curr = curr.next
+                i += 1
+            if (i==index and curr is not None):
+                prev.next = curr.next #type: ignore
             
         
 sll = SLL()
@@ -104,7 +166,10 @@ sll.append(5)
 sll.append(8)
 sll.append(7)
 sll.append(10)
-sll.insert(5,9)
 sll.traveral()
-sll.delete(5)
+sll.addAtHead(4)
+sll.addAtTail(11)
 sll.traveral()
+sll.deleteAtIndex(6)
+sll.traveral()
+
