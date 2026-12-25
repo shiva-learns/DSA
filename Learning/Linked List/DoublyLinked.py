@@ -71,18 +71,6 @@ class DoublyLinkedList:
                 new_node.next = curr #type: ignore
                 curr.prev = new_node #type: ignore
             
-            # else:
-            #     # insert at end
-            #     curr = self.head
-            #     i = 0
-            #     while (i<index and curr.next is not None): #type: ignore
-            #         curr = curr.next #type: ignore
-            #         i += 1
-
-            #     if (index-i<=1):
-            #         curr.next = new_node #type: ignore
-            #         new_node.prev = curr #type: ignore
-
             else:
                 print("Index out of bound")
 
