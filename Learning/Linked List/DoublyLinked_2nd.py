@@ -90,4 +90,26 @@ class DLL:
                     return 
                 temp = temp.next
             
-            
+    def __iter__(self):
+        return DLLIterator(self.start)
+
+class DLLIterator:
+    def __init__(self,start):
+        self.current = start
+    
+    def __iter__(self):
+        return self
+    
+    def __next__(self):
+        if not self.current:
+            raise StopIteration
+        data = self.current.item
+        self.current = self.current.next 
+        return data
+    
+myList = DLL()
+myList.insert_at_start(10)
+myList.insert_at_last(20)
+myList.insert_after(myList.search(10),15)
+for x in myList:
+    print(x,end=" ")
